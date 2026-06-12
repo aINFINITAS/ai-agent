@@ -52,6 +52,16 @@ server.get('/api/health', (req, res) => {
   });
 });
 
+// Custom endpoint - Healthcheck (alternative endpoint)
+server.get('/healthcheck', (req, res) => {
+  res.json({
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    service: 'mock-server'
+  });
+});
+
 // Use default router
 server.use(router);
 
@@ -67,4 +77,5 @@ server.listen(PORT, () => {
   console.log(`\nCustom endpoints:`);
   console.log(`  - POST http://localhost:${PORT}/api/login`);
   console.log(`  - GET  http://localhost:${PORT}/api/health`);
+  console.log(`  - GET  http://localhost:${PORT}/healthcheck`);
 });

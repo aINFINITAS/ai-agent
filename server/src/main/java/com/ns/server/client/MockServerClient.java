@@ -4,6 +4,8 @@ import com.ns.server.dto.CommentDTO;
 import com.ns.server.dto.PostDTO;
 import com.ns.server.dto.ProductDTO;
 import com.ns.server.dto.UserDTO;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
@@ -19,6 +21,8 @@ import java.util.List;
  */
 @Component
 public class MockServerClient {
+    
+    private static final Logger logger = LoggerFactory.getLogger(MockServerClient.class);
     
     private final RestTemplate restTemplate;
     private final String baseUrl;
@@ -148,10 +152,13 @@ public class MockServerClient {
      */
     public boolean isServerHealthy() {
         try {
-            String url = baseUrl;
-            restTemplate.getForObject(url, String.class);
+            String url = baseUrl + "/healthcheck";
+            logger.info("Checking mock server health at: {}", url);
+            ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
+            logger.info("Mock server health check successful. Status: {}", response.getStatusCode());
             return true;
         } catch (Exception e) {
+            logger.error("Mock server health check failed: {}", e.getMessage(), e);
             return false;
         }
     }

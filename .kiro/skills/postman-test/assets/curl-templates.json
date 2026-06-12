@@ -1,0 +1,295 @@
+{
+  "templates": {
+    "health_check": {
+      "description": "Simple health check endpoint",
+      "method": "GET",
+      "endpoint": "/health",
+      "headers": [],
+      "body": null,
+      "example": "curl -X GET \"http://localhost:{PORT}{PREFIX}/health\""
+    },
+    
+    "get_collection": {
+      "description": "Get collection of resources",
+      "method": "GET",
+      "endpoint": "/{resource}",
+      "headers": [],
+      "body": null,
+      "example": "curl -X GET \"http://localhost:{PORT}{PREFIX}/{resource}\""
+    },
+    
+    "get_resource": {
+      "description": "Get single resource by ID",
+      "method": "GET",
+      "endpoint": "/{resource}/{id}",
+      "headers": [],
+      "body": null,
+      "example": "curl -X GET \"http://localhost:{PORT}{PREFIX}/{resource}/{id}\""
+    },
+    
+    "create_resource": {
+      "description": "Create new resource",
+      "method": "POST",
+      "endpoint": "/{resource}",
+      "headers": [
+        "Content-Type: application/json"
+      ],
+      "body": "{}",
+      "example": "curl -X POST \"http://localhost:{PORT}{PREFIX}/{resource}\" -H \"Content-Type: application/json\" --data-raw '{BODY}'"
+    },
+    
+    "update_resource_full": {
+      "description": "Update resource (full replacement)",
+      "method": "PUT",
+      "endpoint": "/{resource}/{id}",
+      "headers": [
+        "Content-Type: application/json"
+      ],
+      "body": "{}",
+      "example": "curl -X PUT \"http://localhost:{PORT}{PREFIX}/{resource}/{id}\" -H \"Content-Type: application/json\" --data-raw '{BODY}'"
+    },
+    
+    "update_resource_partial": {
+      "description": "Update resource (partial)",
+      "method": "PATCH",
+      "endpoint": "/{resource}/{id}",
+      "headers": [
+        "Content-Type: application/json"
+      ],
+      "body": "{}",
+      "example": "curl -X PATCH \"http://localhost:{PORT}{PREFIX}/{resource}/{id}\" -H \"Content-Type: application/json\" --data-raw '{BODY}'"
+    },
+    
+    "delete_resource": {
+      "description": "Delete resource by ID",
+      "method": "DELETE",
+      "endpoint": "/{resource}/{id}",
+      "headers": [],
+      "body": null,
+      "example": "curl -X DELETE \"http://localhost:{PORT}{PREFIX}/{resource}/{id}\""
+    },
+    
+    "create_order": {
+      "description": "Create a new order (e-commerce pattern)",
+      "method": "POST",
+      "endpoint": "/orders",
+      "headers": [
+        "Content-Type: application/json"
+      ],
+      "body": {
+        "userId": 1,
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 2
+          }
+        ],
+        "shippingAddress": "123 Main St, City",
+        "billingAddress": "123 Main St, City",
+        "paymentMethod": "credit_card"
+      },
+      "example": "curl -X POST \"http://localhost:{PORT}{PREFIX}/orders\" -H \"Content-Type: application/json\" --data-raw '{\"userId\":1,\"items\":[{\"productId\":1,\"quantity\":2}],\"shippingAddress\":\"123 Main St\",\"billingAddress\":\"123 Main St\",\"paymentMethod\":\"credit_card\"}'"
+    },
+    
+    "get_orders_by_user": {
+      "description": "Get all orders for a specific user",
+      "method": "GET",
+      "endpoint": "/orders/user/{userId}",
+      "headers": [],
+      "body": null,
+      "example": "curl -X GET \"http://localhost:{PORT}{PREFIX}/orders/user/{userId}\""
+    },
+    
+    "cancel_order": {
+      "description": "Cancel an existing order",
+      "method": "DELETE",
+      "endpoint": "/orders/{orderId}",
+      "headers": [],
+      "body": null,
+      "example": "curl -X DELETE \"http://localhost:{PORT}{PREFIX}/orders/{orderId}\""
+    },
+    
+    "search_with_query": {
+      "description": "Search resources with query parameters",
+      "method": "GET",
+      "endpoint": "/{resource}?q={query}&category={category}&page={page}&pageSize={pageSize}",
+      "headers": [],
+      "body": null,
+      "example": "curl -X GET \"http://localhost:{PORT}{PREFIX}/{resource}?q={query}&category={category}&page=1&pageSize=20\""
+    },
+    
+    "search_with_body": {
+      "description": "Search resources with POST body (complex filters)",
+      "method": "POST",
+      "endpoint": "/{resource}/search",
+      "headers": [
+        "Content-Type: application/json"
+      ],
+      "body": {
+        "query": "search term",
+        "filters": {
+          "category": "electronics",
+          "priceMin": 10,
+          "priceMax": 100
+        },
+        "sort": "price_asc",
+        "page": 1,
+        "pageSize": 20
+      },
+      "example": "curl -X POST \"http://localhost:{PORT}{PREFIX}/{resource}/search\" -H \"Content-Type: application/json\" --data-raw '{\"query\":\"search term\",\"filters\":{\"category\":\"electronics\",\"priceMin\":10,\"priceMax\":100},\"sort\":\"price_asc\",\"page\":1,\"pageSize\":20}'"
+    },
+    
+    "user_registration": {
+      "description": "Register a new user",
+      "method": "POST",
+      "endpoint": "/users/register",
+      "headers": [
+        "Content-Type: application/json"
+      ],
+      "body": {
+        "username": "john_doe",
+        "email": "john@example.com",
+        "password": "SecurePass123!",
+        "firstName": "John",
+        "lastName": "Doe"
+      },
+      "example": "curl -X POST \"http://localhost:{PORT}{PREFIX}/users/register\" -H \"Content-Type: application/json\" --data-raw '{\"username\":\"john_doe\",\"email\":\"john@example.com\",\"password\":\"SecurePass123!\",\"firstName\":\"John\",\"lastName\":\"Doe\"}'"
+    },
+    
+    "user_login": {
+      "description": "User login",
+      "method": "POST",
+      "endpoint": "/auth/login",
+      "headers": [
+        "Content-Type: application/json"
+      ],
+      "body": {
+        "email": "john@example.com",
+        "password": "SecurePass123!"
+      },
+      "example": "curl -X POST \"http://localhost:{PORT}{PREFIX}/auth/login\" -H \"Content-Type: application/json\" --data-raw '{\"email\":\"john@example.com\",\"password\":\"SecurePass123!\"}'"
+    },
+    
+    "with_auth_bearer": {
+      "description": "Request with Bearer token authentication",
+      "method": "GET",
+      "endpoint": "/{resource}",
+      "headers": [
+        "Authorization: Bearer {TOKEN}"
+      ],
+      "body": null,
+      "example": "curl -X GET \"http://localhost:{PORT}{PREFIX}/{resource}\" -H \"Authorization: Bearer {TOKEN}\""
+    },
+    
+    "with_auth_basic": {
+      "description": "Request with Basic authentication",
+      "method": "GET",
+      "endpoint": "/{resource}",
+      "headers": [],
+      "body": null,
+      "example": "curl -u username:password -X GET \"http://localhost:{PORT}{PREFIX}/{resource}\""
+    },
+    
+    "with_api_key": {
+      "description": "Request with API key",
+      "method": "GET",
+      "endpoint": "/{resource}",
+      "headers": [
+        "X-API-Key: {API_KEY}"
+      ],
+      "body": null,
+      "example": "curl -X GET \"http://localhost:{PORT}{PREFIX}/{resource}\" -H \"X-API-Key: {API_KEY}\""
+    },
+    
+    "file_upload": {
+      "description": "Upload a file",
+      "method": "POST",
+      "endpoint": "/{resource}/upload",
+      "headers": [
+        "Content-Type: multipart/form-data"
+      ],
+      "body": null,
+      "example": "curl -X POST \"http://localhost:{PORT}{PREFIX}/{resource}/upload\" -F \"file=@/path/to/file.jpg\""
+    },
+    
+    "verbose_output": {
+      "description": "Request with verbose output for debugging",
+      "method": "GET",
+      "endpoint": "/{resource}",
+      "headers": [],
+      "body": null,
+      "example": "curl -v -X GET \"http://localhost:{PORT}{PREFIX}/{resource}\""
+    },
+    
+    "with_timing": {
+      "description": "Request with response time measurement",
+      "method": "GET",
+      "endpoint": "/{resource}",
+      "headers": [],
+      "body": null,
+      "example": "curl -w \"\\nHTTP_STATUS:%{http_code}\\nTIME_TOTAL:%{time_total}s\\n\" -X GET \"http://localhost:{PORT}{PREFIX}/{resource}\""
+    },
+    
+    "save_response": {
+      "description": "Save response to file",
+      "method": "GET",
+      "endpoint": "/{resource}",
+      "headers": [],
+      "body": null,
+      "example": "curl -X GET \"http://localhost:{PORT}{PREFIX}/{resource}\" -o response.json"
+    }
+  },
+  
+  "variable_placeholders": {
+    "{PORT}": "Server port number (e.g., 8080, 8082, 3000)",
+    "{PREFIX}": "API prefix (e.g., /api, /v1/api, or empty)",
+    "{resource}": "Resource name (e.g., orders, users, products)",
+    "{id}": "Resource ID (e.g., 123, ORDER-123, uuid)",
+    "{userId}": "User ID",
+    "{orderId}": "Order ID",
+    "{productId}": "Product ID",
+    "{query}": "Search query string",
+    "{category}": "Category name",
+    "{page}": "Page number for pagination",
+    "{pageSize}": "Number of items per page",
+    "{TOKEN}": "Authentication token (JWT, etc.)",
+    "{API_KEY}": "API key for authentication",
+    "{BODY}": "JSON request body"
+  },
+  
+  "common_headers": [
+    "Content-Type: application/json",
+    "Content-Type: application/xml",
+    "Content-Type: multipart/form-data",
+    "Authorization: Bearer {TOKEN}",
+    "Authorization: Basic {BASE64_CREDENTIALS}",
+    "X-API-Key: {API_KEY}",
+    "Accept: application/json",
+    "Accept: application/xml",
+    "User-Agent: MyApp/1.0",
+    "X-Request-ID: {REQUEST_ID}"
+  ],
+  
+  "response_codes": {
+    "2xx_success": {
+      "200": "OK - Request succeeded",
+      "201": "Created - Resource created successfully",
+      "202": "Accepted - Request accepted for processing",
+      "204": "No Content - Success with no response body"
+    },
+    "4xx_client_errors": {
+      "400": "Bad Request - Invalid request data",
+      "401": "Unauthorized - Authentication required",
+      "403": "Forbidden - Authenticated but no permission",
+      "404": "Not Found - Resource doesn't exist",
+      "409": "Conflict - Resource conflict",
+      "422": "Unprocessable Entity - Validation failed"
+    },
+    "5xx_server_errors": {
+      "500": "Internal Server Error - Generic server error",
+      "502": "Bad Gateway - Upstream service error",
+      "503": "Service Unavailable - Server unavailable",
+      "504": "Gateway Timeout - Upstream timeout"
+    }
+  }
+}
