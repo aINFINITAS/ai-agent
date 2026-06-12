@@ -1,0 +1,100 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Nguyen Van A",
+      "email": "nguyenvana@example.com",
+      "role": "admin",
+      "createdAt": "2026-01-15T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Tran Thi B",
+      "email": "tranthib@example.com",
+      "role": "user",
+      "createdAt": "2026-02-20T14:45:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Le Van C",
+      "email": "levanc@example.com",
+      "role": "user",
+      "createdAt": "2026-03-10T08:15:00Z"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "title": "Bài viết đầu tiên",
+      "content": "Đây là nội dung của bài viết đầu tiên",
+      "userId": 1,
+      "createdAt": "2026-04-01T09:00:00Z",
+      "views": 125
+    },
+    {
+      "id": 2,
+      "title": "Hướng dẫn sử dụng json-server",
+      "content": "Json-server là một công cụ tuyệt vời để tạo mock API",
+      "userId": 2,
+      "createdAt": "2026-04-15T11:30:00Z",
+      "views": 89
+    },
+    {
+      "id": 3,
+      "title": "Tips và tricks",
+      "content": "Một số mẹo hay khi làm việc với REST API",
+      "userId": 1,
+      "createdAt": "2026-05-20T16:20:00Z",
+      "views": 203
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "postId": 1,
+      "userId": 2,
+      "content": "Bài viết rất hay!",
+      "createdAt": "2026-04-02T10:15:00Z"
+    },
+    {
+      "id": 2,
+      "postId": 1,
+      "userId": 3,
+      "content": "Cảm ơn bạn đã chia sẻ",
+      "createdAt": "2026-04-03T14:30:00Z"
+    },
+    {
+      "id": 3,
+      "postId": 2,
+      "userId": 1,
+      "content": "Hướng dẫn rất chi tiết",
+      "createdAt": "2026-04-16T09:45:00Z"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Laptop Dell XPS 13",
+      "price": 25000000,
+      "category": "electronics",
+      "stock": 15,
+      "description": "Laptop cao cấp, hiệu năng mạnh mẽ"
+    },
+    {
+      "id": 2,
+      "name": "iPhone 15 Pro",
+      "price": 30000000,
+      "category": "electronics",
+      "stock": 25,
+      "description": "Smartphone flagship từ Apple"
+    },
+    {
+      "id": 3,
+      "name": "Bàn làm việc gỗ",
+      "price": 3500000,
+      "category": "furniture",
+      "stock": 10,
+      "description": "Bàn làm việc chất lượng cao"
+    }
+  ]
+}
