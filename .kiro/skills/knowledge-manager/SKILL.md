@@ -24,6 +24,8 @@ The repository follows this structure:
 ├── decisions/
 ├── references/
 ├── tasks/
+├── playbooks/
+├── scripts/           # Shell and batch scripts
 └── generated/
 
 # Responsibilities
@@ -80,6 +82,8 @@ Valid categories:
 * project
 * memory
 * tasks
+* playbooks
+* scripts
 
 # Documentation Rules
 
@@ -134,6 +138,34 @@ Document:
 * Priority
 * Status
 * Related components
+
+## Playbooks
+
+Document:
+
+* Operational procedures
+* Maintenance workflows
+* Troubleshooting guides
+* Step-by-step instructions
+* Common operations
+* Best practices
+
+## Scripts
+
+Store:
+
+* Shell scripts (.sh)
+* Batch scripts (.bat)
+* Automation scripts
+* Setup scripts
+* Utility scripts
+
+Include a companion .md file documenting:
+* Script purpose
+* Usage instructions
+* Parameters
+* Examples
+* Prerequisites
 
 # Knowledge Quality Standards
 

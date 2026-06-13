@@ -62,3 +62,21 @@ logs/
 *.db
 *.sqlite
 *.sqlite3
+
+# Vector Database
+vectordb/lancedb/
+*.lance
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# CodeGraph
+.codegraph/

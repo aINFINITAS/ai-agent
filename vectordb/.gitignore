@@ -1,0 +1,9 @@
+# Ignore LanceDB database files
+lancedb/
+*.lance
+*.db
+*.arrow
+*.parquet
+
+# Keep directory structure
+!.gitignore

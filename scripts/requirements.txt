@@ -1,0 +1,7 @@
+# LanceDB Semantic Search Dependencies
+lancedb==0.13.0
+sentence-transformers==2.7.0
+pandas==2.2.0
+pyarrow==15.0.0
+transformers==4.40.0
+torch==2.3.0

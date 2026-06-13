@@ -1,275 +1,247 @@
----
-title: Knowledge Repository Index
-category: reference
-project: ai-agent
-tags: [index, documentation, flows]
-last_updated: 2026-06-13
-source: .kiro/knowledge/
----
+# AI Agent Knowledge Base
 
-# Knowledge Repository
-
-## Overview
-
-This knowledge repository contains structured documentation for all system flows, architecture decisions, implementation details, and troubleshooting guides.
-
-**Purpose:** Enable humans, AI agents, semantic search, and RAG pipelines to understand the system
-
-**Structure:** Organized by category for optimal retrieval
+Structured knowledge repository for AI agents, semantic search, and RAG pipelines.
 
 ## Directory Structure
 
 ```
 .kiro/knowledge/
-├── architecture/        # System flows and architecture
-├── implementation/      # Implementation guides  
-├── troubleshooting/     # Problem resolution
-├── decisions/          # Architecture decisions
-├── references/         # Reference documentation
-├── services/           # Service documentation
-├── systems/            # System overviews
-├── current-focus/      # Active work context
-├── playbooks/          # Operational procedures
-└── generated/          # Auto-generated docs
+├── memory/              # Agent memory and context
+├── projects/            # Project overviews and status
+├── architecture/        # System design and flows
+├── implementation/      # Technical implementation details
+├── troubleshooting/     # Problem diagnosis and solutions
+├── decisions/           # Architecture Decision Records (ADRs)
+├── references/          # API docs and external references
+├── tasks/               # Task definitions and requirements
+├── playbooks/           # Operational procedures
+├── scripts/             # Automation scripts (.sh, .bat)
+└── generated/           # Auto-generated documentation
 ```
 
-## Architecture Flows
+## Valid Categories
 
-### Core Business Flows
+All markdown files must have one of these categories in frontmatter:
 
-1. **[Order Placement Flow](architecture/order-placement-flow.md)**
-   - 19-phase order processing pipeline
-   - Complete order lifecycle from validation to fulfillment
-   - ~2-3 seconds end-to-end
-   - **Keywords:** order, processing, validation, payment, fulfillment
+- `architecture` - System design, service responsibilities, dependencies, flows
+- `implementation` - Business logic, API behavior, design patterns
+- `troubleshooting` - Symptoms, root causes, resolutions
+- `decision` - Context, problem, options, decision, consequences
+- `reference` - API documentation, library references
+- `project` - Project overviews, roadmaps, status
+- `memory` - Agent memory, conversation context
+- `tasks` - Task definitions, requirements, acceptance criteria
+- `playbooks` - Operational procedures, maintenance workflows
+- `scripts` - Script documentation (companion to .sh/.bat files)
 
-2. **[User Analytics Flow](architecture/user-analytics-flow.md)**
-   - User behavior analysis and profiling
-   - Trust score and engagement calculation
-   - Order limit determination
-   - **Keywords:** analytics, trust, engagement, profiling, scoring
+## Document Requirements
 
-3. **[Pricing Calculation Flow](architecture/pricing-calculation-flow.md)**
-   - Multi-layer discount system (5 layers)
-   - Category-based taxation
-   - Intelligent shipping fees
-   - **Keywords:** pricing, discounts, tax, shipping, calculation
+### Frontmatter (Required)
 
-4. **[Inventory Management Flow](architecture/inventory-management-flow.md)**
-   - Stock availability checking
-   - Thread-safe reservation system
-   - Stock commitment and rollback
-   - **Keywords:** inventory, stock, reservation, warehouse, concurrency
+Every markdown file must start with:
 
-5. **[Payment Processing Flow](architecture/payment-processing-flow.md)**
-   - Payment method handling
-   - Success rate simulation
-   - Payment gateway integration patterns
-   - **Keywords:** payment, gateway, simulation, methods
-
-6. **[Warehouse Allocation Flow](architecture/warehouse-allocation-flow.md)**
-   - Optimal warehouse selection
-   - Region-based allocation
-   - Delivery time optimization
-   - **Keywords:** warehouse, allocation, logistics, delivery
-
-## Flow Relationships
-
-### Primary Flow
-```
-Order Placement Flow (orchestrator)
-├─ Phase 3: User Analytics Flow
-├─ Phase 4: Inventory Management Flow (check)
-├─ Phase 6: Inventory Management Flow (reserve)
-├─ Phase 7: Pricing Calculation Flow (items)
-├─ Phase 8: Pricing Calculation Flow (shipping)
-├─ Phase 10: Warehouse Allocation Flow
-├─ Phase 11: Payment Processing Flow
-└─ Phase 14: Inventory Management Flow (commit)
-```
-
-### Flow Dependencies
-```
-User Analytics Flow
-  ↓ (provides role, tier, trust score)
-Pricing Calculation Flow
-  ↓ (role-based discounts)
-Order Total
-  ↓ (compared against)
-User Analytics Flow
-  ↓ (recommended order limit)
-```
-
-## Quick Reference
-
-### By Use Case
-
-**Need to understand order processing?**
-→ Start with [Order Placement Flow](architecture/order-placement-flow.md)
-
-**Need to calculate pricing?**
-→ See [Pricing Calculation Flow](architecture/pricing-calculation-flow.md)
-
-**Need to manage inventory?**
-→ Check [Inventory Management Flow](architecture/inventory-management-flow.md)
-
-**Need to analyze users?**
-→ Read [User Analytics Flow](architecture/user-analytics-flow.md)
-
-**Need to handle payments?**
-→ Review [Payment Processing Flow](architecture/payment-processing-flow.md)
-
-**Need to allocate warehouses?**
-→ Study [Warehouse Allocation Flow](architecture/warehouse-allocation-flow.md)
-
-### By Phase in Order Flow
-
-| Phase | Flow Document |
-|-------|---------------|
-| 1 | Order Placement - Pre-Order Validation |
-| 2 | Order Placement - User Fetching |
-| 3 | [User Analytics Flow](architecture/user-analytics-flow.md) |
-| 4 | [Inventory Management Flow](architecture/inventory-management-flow.md) - Availability |
-| 5 | Order Placement - Comprehensive Validation |
-| 6 | [Inventory Management Flow](architecture/inventory-management-flow.md) - Reservation |
-| 7 | [Pricing Calculation Flow](architecture/pricing-calculation-flow.md) - Items |
-| 8 | [Pricing Calculation Flow](architecture/pricing-calculation-flow.md) - Totals |
-| 9 | Order Placement - Order Limit Verification |
-| 10 | [Warehouse Allocation Flow](architecture/warehouse-allocation-flow.md) |
-| 11 | [Payment Processing Flow](architecture/payment-processing-flow.md) |
-| 12 | Order Placement - Order ID Generation |
-| 13 | Order Placement - Delivery Estimation |
-| 14 | [Inventory Management Flow](architecture/inventory-management-flow.md) - Commitment |
-| 15 | Order Placement - Warning Generation |
-| 16 | [Pricing Calculation Flow](architecture/pricing-calculation-flow.md) - Loyalty |
-| 17 | Order Placement - Response Building |
-| 18 | Order Placement - Order Storage |
-| 19 | Order Placement - Post-Order Actions |
-
-### By Service
-
-**OrderService:**
-- [Order Placement Flow](architecture/order-placement-flow.md)
-- [Payment Processing Flow](architecture/payment-processing-flow.md)
-
-**UserAnalyticsService:**
-- [User Analytics Flow](architecture/user-analytics-flow.md)
-
-**PricingService:**
-- [Pricing Calculation Flow](architecture/pricing-calculation-flow.md)
-
-**InventoryService:**
-- [Inventory Management Flow](architecture/inventory-management-flow.md)
-- [Warehouse Allocation Flow](architecture/warehouse-allocation-flow.md)
-
-## Performance Summary
-
-| Flow | Duration | Type |
-|------|----------|------|
-| Order Placement (complete) | ~2,315ms | Mixed |
-| User Analytics | ~500ms | External API |
-| Pricing Calculation | ~50ms/item | CPU |
-| Inventory Check | ~500ms | External API |
-| Inventory Reservation | ~30ms | CPU + Lock |
-| Payment Processing | ~500ms | Simulated |
-| Warehouse Allocation | ~50ms | CPU |
-
-## Document Standards
-
-### Metadata Format
-All documents include frontmatter:
 ```yaml
 ---
-title: Flow Name
-category: architecture|implementation|troubleshooting|decision|reference
+title: Document Title
+category: architecture  # Must be one of valid categories
 project: ai-agent
-service: ServiceName
-tags: [keyword1, keyword2, keyword3]
-last_updated: YYYY-MM-DD
-source: path/to/source/code
+service: service-name
+tags: [tag1, tag2, tag3]
+last_updated: 2026-06-13
+source: source-reference
 ---
 ```
 
-### Content Structure
-1. Overview with entry point and dependencies
-2. Flow diagram (ASCII art)
-3. Detailed phase/step descriptions
-4. Examples and calculations
-5. Integration points
-6. Performance characteristics
-7. Error handling
-8. Related flows
-9. Monitoring & logging
+### Content Guidelines
+
+1. **Clear headings** - Use descriptive section headers
+2. **Focused sections** - One topic per section
+3. **Practical examples** - Include code samples where relevant
+4. **Link related docs** - Cross-reference related knowledge
+5. **Keep chunks manageable** - Aim for 800 tokens per section
+6. **Update timestamps** - Change `last_updated` when editing
+
+## Adding New Documentation
+
+### 1. Create File in Correct Directory
+
+```bash
+# Example: Add architecture document
+notepad .kiro\knowledge\architecture\new-system-flow.md
+```
+
+### 2. Add Required Frontmatter
+
+```yaml
+---
+title: New System Flow
+category: architecture
+project: ai-agent
+service: new-service
+tags: [flow, system, architecture]
+last_updated: 2026-06-13
+source: new-system-implementation
+---
+```
+
+### 3. Write Content
+
+- Use clear markdown formatting
+- Include code examples
+- Add diagrams if helpful (as code blocks)
+- Cross-reference related documents
+
+### 4. Rebuild Index
+
+```bash
+python scripts\rebuild.py
+```
+
+### 5. Verify
+
+```bash
+# Check stats
+python scripts\status.py
+
+# Test search
+python scripts\agent_search.py "new system"
+```
 
 ## Maintenance
 
-### When to Update
+### When to Rebuild Index
 
-**Update flow documentation when:**
-- APIs change
-- Business logic changes
-- New phases added
-- Integration points change
-- Performance characteristics change
+Rebuild when:
+- ✅ Adding new `.md` files
+- ✅ Editing existing `.md` files
+- ✅ Deleting `.md` files
+- ✅ Moving or renaming files
 
-**Document metadata:**
-- Update `last_updated` field
-- Update `source` if file moved
-- Add new tags if applicable
+No rebuild needed for:
+- ❌ Code changes (`.java`, `.js`, etc.)
+- ❌ Configuration changes
+- ❌ Non-markdown files
 
-## Vector Database & Semantic Search
+### Quick Commands
 
-### LanceDB Implementation
+```bash
+# Rebuild index
+python scripts\rebuild.py
 
-A local semantic search system for retrieving relevant documentation across services.
+# Check status
+python scripts\status.py
 
-**Quick Links:**
-- **[Quick Start Guide](references/lancedb-quick-start.md)** - Get started in 5 minutes
-- **[Architecture](architecture/lancedb-semantic-search.md)** - System design and components
-- **[Implementation Guide](implementation/lancedb-implementation.md)** - Full implementation details
-- **[Rebuild Playbook](playbooks/lancedb-rebuild.md)** - Index maintenance procedures
-- **[Search Configuration](references/lancedb-search-config.md)** - Tuning and optimization
-- **[Troubleshooting](troubleshooting/lancedb-issues.md)** - Common issues and solutions
-- **[Technology Decision](decisions/lancedb-technology-choice.md)** - Why LanceDB
-- **[Future Enhancements](references/lancedb-future-enhancements.md)** - Roadmap
+# Test search
+python scripts\agent_search.py "query"
 
-**Key Features:**
-- Semantic search across documentation
-- Service-aware filtering
-- Bilingual support (English/Vietnamese)
-- Local embedding model (multilingual-e5-base)
-- Efficient chunking (800 tokens, 100 overlap)
-- Sub-second search latency
-- Easy rebuild process
+# Full re-index
+python scripts\ingest.py
+```
 
-**Integration with Agent:**
-1. CodeGraph → Code structure
-2. LanceDB → Documentation knowledge
-3. Memory → Historical context
+### Best Practices
 
-**Success Criteria:**
-- ✅ Search latency < 1 second
-- ✅ Index 50k+ chunks
-- ✅ Service filtering
-- ✅ Rebuild < 30 minutes
-- ✅ Memory < 2GB
+1. **Batch updates** - Add multiple files, rebuild once
+2. **Descriptive names** - Use clear, searchable filenames
+3. **Update metadata** - Always update `last_updated` field
+4. **Remove duplicates** - Consolidate similar content
+5. **Keep organized** - Use correct category directories
 
-## Search Keywords
+## File Naming Conventions
 
-### Business Operations
-order, payment, pricing, inventory, stock, warehouse, shipping, discount, tax
+### Good Examples
+```
+payment-processing-flow.md
+user-authentication-guide.md
+lancedb-troubleshooting.md
+order-placement-implementation.md
+```
 
-### Technical Operations
-flow, process, pipeline, phase, step, calculation, validation, reservation
+### Bad Examples
+```
+doc1.md
+notes.md
+temp.md
+untitled.md
+```
 
-### Data & Metrics
-analytics, trust, engagement, score, tier, limit, performance, duration
+## Integration with MCP
 
-### Integration
-api, external, service, dependency, integration, mock-server
+The knowledge base is indexed and searchable via MCP (Model Context Protocol):
 
-### Vector Database & RAG
-lancedb, semantic-search, embeddings, vector, rag, retrieval, chunking, indexing, reranking
+1. **Semantic Search** - Natural language queries
+2. **Service Filtering** - Filter by service/category
+3. **Context Retrieval** - Get formatted context for LLMs
+4. **Real-time Updates** - Index updates immediately after rebuild
 
-### Quality
-error, exception, rollback, concurrency, thread-safe, validation
+### MCP Tools Available
+
+- `search_knowledge` - Semantic search across knowledge base
+- `get_context` - Get formatted, token-limited context
+- `search_multiple` - Search multiple topics
+- `list_services` - List available service categories
+- `get_stats` - Get knowledge base statistics
+
+## Related Documentation
+
+- [Knowledge Base Maintenance](playbooks/knowledge-base-maintenance.md)
+- [LanceDB Implementation](implementation/lancedb-implementation.md)
+- [LanceDB Knowledge System](architecture/lancedb-knowledge-system.md)
+
+## Quick Start
+
+### For Writers
+
+1. Create `.md` file in appropriate category directory
+2. Add required frontmatter
+3. Write content using markdown
+4. Run `python scripts\rebuild.py`
+5. Test with `python scripts\agent_search.py "your topic"`
+
+### For Readers
+
+1. Use MCP tools in agent chat
+2. Search semantically: "how does payment processing work"
+3. Filter by category: `service="architecture"`
+4. Get formatted context for specific topics
+
+### For Maintainers
+
+1. Check status: `python scripts\status.py`
+2. Rebuild regularly: `python scripts\rebuild.py`
+3. Backup before major changes: `python scripts\rebuild.py --backup`
+4. Monitor chunk count and distribution
+
+## Statistics
+
+Current knowledge base (example):
+
+```
+Total chunks: 11,657
+Total files: 29
+Average: ~402 chunks per file
+
+Distribution:
+  architecture    : ~3,500 chunks
+  implementation  : ~2,800 chunks
+  references      : ~2,400 chunks
+  playbooks       : ~1,200 chunks
+  decisions       : ~800 chunks
+  troubleshooting : ~600 chunks
+  projects        : ~357 chunks
+```
+
+## Performance
+
+- **Indexing time**: ~2-12 minutes (depends on file count and model)
+- **Search latency**: <100ms after initial load
+- **Index size**: ~10-20MB per 1,000 chunks
+- **Model size**: 120MB (paraphrase-multilingual-MiniLM-L12-v2)
+
+## Support
+
+For issues or questions:
+
+1. Check [Knowledge Base Maintenance](playbooks/knowledge-base-maintenance.md)
+2. Check [Troubleshooting](troubleshooting/)
+3. Run diagnostic: `python scripts\status.py`
+4. Rebuild: `python scripts\rebuild.py`

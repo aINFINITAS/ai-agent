@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "knowledge-search": {
+      "command": "python",
+      "args": [
+        "F:/PROJECT/ai-agent/mcp_server/knowledge_search_server.py"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "search_knowledge",
+        "get_context",
+        "search_multiple",
+        "list_services",
+        "get_stats"
+      ]
+    }
+  }
+}
